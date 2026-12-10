@@ -1150,6 +1150,11 @@ window.__SOM = "trilha.mp3";
       s.el.querySelectorAll("button").forEach(function (b) { b.tabIndex = on ? 0 : -1; });
     });
     requestAnimationFrame(function () { caberValor(sl.el); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { caberValor(sl.el); });
+    if (window.ResizeObserver && !sl.olho) {          // a fonte da web entra depois e muda a conta: refaz quando o painel mudar
+      var alvo = sl.el.querySelector(".valorP");
+      if (alvo) { sl.olho = new ResizeObserver(function () { caberValor(sl.el); }); sl.olho.observe(alvo); }
+    }
     if (window.matchMedia && window.matchMedia("(max-width: 899px)").matches) {
       var c2 = sl.el.style.getPropertyValue("--a2");
       if (c2) {
